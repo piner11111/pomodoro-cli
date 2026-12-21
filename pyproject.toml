@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pomodoro-cli"
+version = "0.1.0"
+description = "一个零依赖的命令行番茄钟工具"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+  { name = "袁乙嘉", email = "273493713+piner11111@users.noreply.github.com" },
+  { name = "喻传富" },
+]
+keywords = ["pomodoro", "cli", "productivity", "python"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Utilities",
+]
+
+[project.scripts]
+pomodoro = "pomodoro:main"
+
+[tool.setuptools]
+py-modules = ["pomodoro"]
