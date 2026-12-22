@@ -49,6 +49,33 @@ pomodoro start
 | `history` | `-n, --limit` | 显示的记录条数 | 10 |
 | `history` | `--clear` | 清空历史记录 | - |
 
+## 历史记录示例
+
+完成一次番茄钟后，可以用 `-n 1` 只看最近的一条记录。以下时间为示例：
+
+```text
+$ python pomodoro.py history -n 1
+最近 1 条记录：
+- 2026-01-02T03:04:05  专注 25 分钟 × 2 轮
+```
+
+历史保存在 `~/.pomodoro_cli/history.json` 中。文件是一个 JSON 数组，默认每完成一次计时任务就在末尾追加一条记录（使用 `--no-history` 时不追加）：
+
+```json
+[
+  {
+    "finished_at": "2026-01-02T03:04:05",
+    "work_minutes": 25,
+    "break_minutes": 5,
+    "rounds": 2
+  }
+]
+```
+
+`finished_at` 是完成时的本地时间，使用精确到秒的 ISO 8601 格式，不含时区。
+`work_minutes` 和 `break_minutes` 分别是每轮的专注和休息分钟数，
+`rounds` 是本次计时的轮数。终端摘要不显示休息时长，JSON 中仍会保存。
+
 ## 运行测试
 
 ```bash
